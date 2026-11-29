@@ -1,3 +1,17 @@
+# flowme 0.8.0
+
+* `tar_bookdown()` gains `track_functions` (default `TRUE`): each .Rmd target
+  now also depends on the global functions (and other objects) its code
+  chunks use, not only on the targets read via `tar_read()`/`tar_load()`.
+  Editing a function called directly in a chapter (e.g. `my_cool_plot(data)`),
+  or any function it calls, now marks that chapter and the book as outdated.
+  Symbols are found by purling the chunks and walking the code with
+  `targets::tar_deps_raw()`; `{targets}` keeps only names that are targets or
+  objects in the pipeline's environment. Chunks with `eval = FALSE` and inline
+  code are not considered. `track_functions = FALSE` restores the old
+  behaviour. `knitr` moves from Suggests to Imports (already a dependency of
+  `bookdown`).
+
 # flowme 0.7.0
 
 * `targetsme()`/`use_targets()` gain a new `renv` argument (default `FALSE`).

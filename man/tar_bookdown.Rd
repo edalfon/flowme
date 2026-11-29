@@ -9,7 +9,8 @@ tar_bookdown(
   input_files = ".",
   output_dir = NULL,
   output_format = NULL,
-  preview = FALSE
+  preview = FALSE,
+  track_functions = TRUE
 )
 }
 \arguments{
@@ -29,6 +30,11 @@ used (possibly not specified, either, in which case a directory name
 \code{input} argument. Previewing a certain chapter may save compilation
 time as you actively work on this chapter, but the output may not be
 accurate (e.g. cross-references to other chapters will not work).}
+
+\item{track_functions}{logical, whether each .Rmd target should also depend
+on the global functions and objects called in its code chunks (see the
+description above). If \code{FALSE}, an .Rmd target depends only on the targets
+read via \code{tar_read()}/\code{tar_load()}.}
 }
 \value{
 a list of targets, including one target for each .Rmd file in
@@ -51,6 +57,13 @@ all .Rmd files and \code{{bookdown}} config files
 \item creates one target per .Rmd file in \code{input_dir}, making sure to include its
 dependencies (e.g. tar_read, tar_load calls within .Rmd files, detected via
 \code{tarchetypes::tar_knitr_deps})
+\item with \code{track_functions = TRUE} (the default), each .Rmd target also depends
+on the global objects its code chunks use, typically your own functions
+(e.g. a \code{my_cool_plot(data)} call in a chunk). Editing such a function
+marks the chapter (and the book) as outdated, just like any other
+target that calls it. Names that are neither targets nor objects in the
+pipeline's environment (e.g. package functions) are ignored by \code{{targets}}.
+Code in chunks with \code{eval = FALSE} and inline code are not considered.
 \item includes also a single target for the \code{{bookdown}} report, that depends on
 all the individual targets corresponding to .Rmd files
 \item returns all the targets above as a list to be included in your pipeline

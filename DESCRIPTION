@@ -1,6 +1,6 @@
 Package: flowme
 Title: Add boilerplate code to your project for some specific workflows
-Version: 0.7.0
+Version: 0.8.0
 Authors@R: 
     person(given = "Eduardo",
            family = "Alfonso-Sierra",
@@ -27,11 +27,11 @@ Imports:
     targets,
     visNetwork,
     parsermd,
-    rlang
+    rlang,
+    knitr
 Suggests:
     testthat (>= 3.0.0),
     spelling,
-    knitr,
     rmarkdown,
     xfun,
     drake,
@@ -45,7 +45,8 @@ Suggests:
     dplyr,
     duckdb,
     tictoc,
-    renv
+    renv,
+    withr
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 URL: https://edalfon.github.io/flowme/, https://github.com/edalfon/flowme
